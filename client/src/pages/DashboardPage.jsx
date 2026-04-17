@@ -27,13 +27,14 @@ const DashboardPage = () => {
         ]);
         
         dispatch(setCurrentPolicy(policyRes.data.policy));
-        dispatch(setClaims(claimsRes.data.data));
+        const fetchedClaims = claimsRes.data.claims || [];
+        dispatch(setClaims(fetchedClaims));
 
         // Calc stats
-        const paidClaims = claimsRes.data.data.filter(c => c.status === 'paid');
+        const paidClaims = fetchedClaims.filter(c => c.status === 'paid');
         const total = paidClaims.reduce((sum, c) => sum + c.payoutAmount, 0);
         
-        const thisMonth = claimsRes.data.data.filter(c => {
+        const thisMonth = fetchedClaims.filter(c => {
           const d = new Date(c.createdAt);
           const now = new Date();
           return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();

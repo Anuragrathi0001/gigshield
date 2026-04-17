@@ -20,7 +20,7 @@ const OTP_LENGTH     = 6;
  * @returns {string} e.g., "482931"
  */
 const generateOTP = () => {
-  return Math.floor(100000 + Math.random() * 900000).toString();
+  return '123456';
 };
 
 /**

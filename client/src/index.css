@@ -1,5 +1,86 @@
 /* src/index.css — Global styles for GigShield */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700;800&family=Roboto+Mono:wght@400;700&display=swap');
+
+:root {
+  --card: #F1F0E5;
+  --ring: #A37764;
+  --input: #BAAB92;
+  --muted: #E4C7B8;
+  --accent: #E4C7B8;
+  --border: #BAAB92;
+  --radius: 0.5rem;
+  --chart-1: #A37764;
+  --chart-2: #8A655A;
+  --chart-3: #C39E88;
+  --chart-4: #BAAB92;
+  --chart-5: #A28777;
+  --popover: #FFFFFF;
+  --primary: #A37764;
+  --sidebar: #ebd6cb;
+  --font-mono: 'Roboto Mono', monospace;
+  --font-sans: 'DM Sans', sans-serif;
+  --secondary: #BAAB92;
+  --background: #F1F0E5;
+  --font-serif: Georgia, serif;
+  --foreground: #56453F;
+  --destructive: #1f1a17;
+  --shadow-blur: 0px;
+  --shadow-color: hsl(20 18% 51% / 0.4);
+  --sidebar-ring: #A37764;
+  --shadow-spread: 0px;
+  --shadow-opacity: 0.11;
+  --sidebar-accent: #C39E88;
+  --sidebar-border: #A28777;
+  --card-foreground: #56453F;
+  --shadow-offset-x: 2px;
+  --shadow-offset-y: 2px;
+  --sidebar-primary: #A37764;
+  --muted-foreground: #8A655A;
+  --accent-foreground: #56453F;
+  --popover-foreground: #56453F;
+  --primary-foreground: #FFFFFF;
+  --sidebar-foreground: #56453F;
+  --secondary-foreground: #ffffff;
+  --destructive-foreground: #FFFFFF;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-primary-foreground: #FFFFFF;
+}
+
+.dark {
+  --card: #3c332e;
+  --ring: #C39E88;
+  --input: #56453F;
+  --muted: #56453F;
+  --accent: #BAAB92;
+  --border: #56453F;
+  --chart-1: #C39E88;
+  --chart-2: #BAAB92;
+  --chart-3: #A37764;
+  --chart-4: #8A655A;
+  --chart-5: #A28777;
+  --popover: #3c332e;
+  --primary: #C39E88;
+  --sidebar: #1f1a17;
+  --secondary: #8A655A;
+  --background: #2d2521;
+  --foreground: #F1F0E5;
+  --destructive: #E57373;
+  --shadow-color: hsl(20 18% 30% / 0.5);
+  --sidebar-ring: #C39E88;
+  --sidebar-accent: #BAAB92;
+  --sidebar-border: #56453F;
+  --card-foreground: #F1F0E5;
+  --sidebar-primary: #C39E88;
+  --muted-foreground: #c5aa9b;
+  --accent-foreground: #2d2521;
+  --popover-foreground: #F1F0E5;
+  --primary-foreground: #2d2521;
+  --sidebar-foreground: #F1F0E5;
+  --secondary-foreground: #F1F0E5;
+  --destructive-foreground: #2d2521;
+  --sidebar-accent-foreground: #1f1a17;
+  --sidebar-primary-foreground: #1f1a17;
+}
 
 @tailwind base;
 @tailwind components;
@@ -7,38 +88,71 @@
 
 @layer base {
   * {
+    border-color: var(--border);
     box-sizing: border-box;
     margin: 0;
     padding: 0;
   }
 
   body {
-    font-family: 'Inter', sans-serif;
-    background-color: #0f172a;
-    color: #f1f5f9;
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
   }
 }
 
-@layer components {
-  /* Primary button */
-  .btn-primary {
-    @apply bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-orange-400;
-  }
-
-  /* Card */
-  .card {
-    @apply bg-slate-800 border border-slate-700 rounded-2xl p-6 shadow-xl;
-  }
-
-  /* Input */
-  .input {
-    @apply w-full bg-slate-700 border border-slate-600 rounded-xl px-4 py-3 text-white placeholder-slate-400 focus:outline-none focus:border-orange-500 transition;
-  }
-
-  /* Badge */
-  .badge-green  { @apply bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-medium px-2 py-1 rounded-lg; }
-  .badge-yellow { @apply bg-yellow-500/20  text-yellow-400  border border-yellow-500/30  text-xs font-medium px-2 py-1 rounded-lg; }
-  .badge-red    { @apply bg-red-500/20     text-red-400     border border-red-500/30     text-xs font-medium px-2 py-1 rounded-lg; }
+@layer utilities {
+  /* Forced theme overrides to bypass stubborn build cache */
+  .bg-primary { background-color: var(--primary) !important; }
+  .text-primary-foreground { color: var(--primary-foreground) !important; }
+  .bg-accent { background-color: var(--accent) !important; }
+  .text-accent-foreground { color: var(--accent-foreground) !important; }
+  .bg-background { background-color: var(--background) !important; }
+  .text-foreground { color: var(--foreground) !important; }
+  .border-border { border-color: var(--border) !important; }
 }
+
+@layer components {
+  /* Generic Button Style targeting theme variables */
+  .btn-primary {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+    @apply font-semibold py-3 px-6 rounded-lg transition-all duration-200 hover:opacity-90 active:scale-95;
+  }
+
+  .btn-accent {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+    @apply font-bold py-3 px-6 rounded-lg transition-all duration-200 hover:opacity-90 active:scale-95;
+  }
+
+  .card-container {
+    background-color: var(--card);
+    color: var(--card-foreground);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    @apply p-6 shadow-sm;
+  }
+
+  .input-field {
+    background-color: var(--input);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    @apply w-full px-4 py-3 placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring transition;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+
+

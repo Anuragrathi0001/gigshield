@@ -73,74 +73,80 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-bg flex flex-col justify-center items-center p-4">
-      <div className="max-w-md w-full bg-white rounded-2xl shadow-xl overflow-hidden">
-        <div className="bg-primary p-8 text-center text-white">
-          <div className="flex justify-center items-center gap-2 mb-2">
-            <span className="text-4xl text-accent">🛡️</span>
-            <h1 className="text-3xl font-extrabold tracking-tight">GigShield</h1>
+    <div className="min-h-screen bg-background flex flex-col justify-center items-center p-4 font-sans transition-colors duration-300">
+      <div className="max-w-md w-full bg-card rounded-2xl shadow-2xl overflow-hidden border border-border">
+        {/* Header Section */}
+        <div className="bg-primary p-10 text-center border-b border-border shadow-inner">
+          <div className="flex justify-center items-center gap-3 mb-3">
+            <span className="text-5xl drop-shadow-md">🛡️</span>
+            <h1 className="text-4xl font-black tracking-tight text-primary-foreground">GigShield</h1>
           </div>
-          <p className="text-primary-100 font-medium opacity-90">Your income. Protected.</p>
+          <p className="text-primary-foreground font-bold text-lg opacity-80">Your income. Protected.</p>
         </div>
 
-        <div className="p-8">
+        {/* Form Section */}
+        <div className="p-10">
           {step === 1 ? (
-            <form onSubmit={handleSendOtp} className="space-y-6">
-              <div>
-                <label className="block text-sm font-bold text-gray-700 mb-2">Mobile Number</label>
-                <div className="relative">
-                  <span className="absolute left-4 top-3 text-gray-500 font-bold">+91</span>
+            <form onSubmit={handleSendOtp} className="space-y-8 animate-fadeIn">
+              <div className="space-y-4">
+                <label className="block text-base font-black text-foreground uppercase tracking-widest opacity-70">Mobile Number</label>
+                <div className="flex items-center bg-input/20 border-2 border-border rounded-xl focus-within:border-accent focus-within:ring-4 focus-within:ring-accent/10 transition-all shadow-sm overflow-hidden">
+                  <span className="pl-4 pr-2 text-foreground/60 font-black text-xl border-r border-border/50">+91</span>
                   <input
                     type="tel"
                     maxLength={10}
                     value={phone}
                     onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
-                    className="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-accent focus:ring-0 transition"
-                    placeholder="Enter your mobile number"
+                    className="flex-1 px-4 py-5 bg-transparent outline-none text-xl font-black text-foreground placeholder:text-muted-foreground/30 placeholder:text-sm placeholder:font-black placeholder:uppercase tracking-wider"
+                    placeholder="ENTER YOUR PHONE NUMBER"
                     disabled={loading}
                     required
                   />
                 </div>
+                <p className="text-sm text-muted-foreground font-bold italic">Use your registered Zomato/Swiggy number.</p>
               </div>
+
               <button
                 type="submit"
                 disabled={loading || phone.length !== 10}
-                className="w-full bg-accent text-white font-bold py-3 px-4 rounded-xl hover:bg-opacity-90 transition disabled:opacity-50"
+                className="w-full bg-accent text-accent-foreground font-black text-lg py-4 px-6 rounded-xl hover:bg-opacity-90 active:scale-[0.98] transition-all disabled:opacity-40 shadow-lg border-2 border-accent/20"
               >
                 {loading ? 'Sending...' : 'Send OTP'}
               </button>
             </form>
           ) : (
-            <form onSubmit={handleVerifyOtp} className="space-y-6">
-              <div>
-                <div className="flex justify-between items-center mb-2">
-                  <label className="block text-sm font-bold text-gray-700">Enter Details</label>
-                  <button type="button" onClick={() => setStep(1)} className="text-xs text-primary font-bold hover:underline">
+            <form onSubmit={handleVerifyOtp} className="space-y-8 animate-fadeIn">
+              <div className="space-y-4">
+                <div className="flex justify-between items-center">
+                  <label className="block text-base font-bold text-foreground">Verify Identity</label>
+                  <button type="button" onClick={() => setStep(1)} className="text-sm text-secondary font-bold hover:underline underline-offset-4">
                     Edit Number
                   </button>
                 </div>
-                <input
-                  type="text"
-                  maxLength={6}
-                  value={otp}
-                  onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-accent focus:ring-0 transition text-center tracking-[0.5em] font-bold text-xl"
-                  placeholder="000000"
-                  disabled={loading}
-                  required
-                />
-                <p className="text-center text-sm text-gray-500 mt-3 font-medium">
+                <div className="relative">
+                  <input
+                    type="text"
+                    maxLength={6}
+                    value={otp}
+                    onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
+                    className="w-full px-4 py-5 bg-input/20 border-2 border-border rounded-xl focus:border-accent focus:ring-4 focus:ring-accent/10 transition-all text-center tracking-[0.8em] font-mono font-black text-3xl text-foreground placeholder:text-muted-foreground/30 shadow-inner"
+                    placeholder="000000"
+                    disabled={loading}
+                    required
+                  />
+                </div>
+                <p className="text-center text-sm font-semibold mt-4">
                   {timeLeft > 0 ? (
-                    <span>Resend OTP in <span className="text-primary font-bold">{Math.floor(timeLeft / 60)}:{(timeLeft % 60).toString().padStart(2, '0')}</span></span>
+                    <span className="text-muted-foreground">Resend OTP in <span className="text-secondary font-bold font-mono">{Math.floor(timeLeft / 60)}:{(timeLeft % 60).toString().padStart(2, '0')}</span></span>
                   ) : (
-                    <button type="button" onClick={handleSendOtp} className="text-accent font-bold">Resend OTP Now</button>
+                    <button type="button" onClick={handleSendOtp} className="text-accent-foreground font-bold hover:scale-105 transition-transform">Resend OTP Now</button>
                   )}
                 </p>
               </div>
               <button
                 type="submit"
                 disabled={loading || otp.length !== 6}
-                className="w-full bg-primary text-white font-bold py-3 px-4 rounded-xl hover:bg-opacity-90 transition disabled:opacity-50"
+                className="w-full bg-primary text-primary-foreground font-black text-lg py-4 px-6 rounded-xl hover:bg-opacity-90 active:scale-[0.98] transition-all disabled:opacity-40 shadow-lg border-2 border-primary/20"
               >
                 {loading ? 'Verifying...' : 'Verify OTP'}
               </button>
@@ -148,8 +154,12 @@ const LoginPage = () => {
           )}
         </div>
       </div>
+      <p className="mt-8 text-muted-foreground text-xs font-medium uppercase tracking-widest opacity-60">
+        &copy; 2026 GigShield Insurance India
+      </p>
     </div>
   );
+
 };
 
 export default LoginPage;
